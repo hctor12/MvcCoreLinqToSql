@@ -1,0 +1,18 @@
+﻿@model List<Enfermo>
+    <h1>Enfermos Linq To Sql</h1>
+
+@if(Model != null)
+{
+    <table class="table table-bordered">
+     <tbody>
+         @foreach(Enfermo enfermo in Model){
+         <tr>
+            <td>@enfermo.APELLIDO
+                <a asp-controller="Enfermos" asp-action="Details" asp-route-id="@enfermo.INSCRIPCION" class="btn btn-dark">Details</a>
+                        <a asp-controller="Enfermos" asp-action="Delete" asp-route-id="@enfermo.INSCRIPCION" class="btn btn-danger">Delete</a>
+                    </td>
+         </tr>
+            }
+     </tbody>
+    </table>
+}

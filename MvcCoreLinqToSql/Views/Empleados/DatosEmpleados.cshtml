@@ -1,0 +1,59 @@
+﻿@model ResumenEmpleados
+@{
+    List<string> oficios = (List<string>)ViewData["OFICIOS"];
+}
+
+<form method="post">
+    <label>Oficio</label>
+    <select type="text" name="oficio" class="form-control">
+        @foreach (String oficio in oficios)
+            {
+                <option>@oficio</option>
+            }
+        </select>
+    <button class="btn btn-warning my-2">Buscar empleados</button>
+</form>
+
+@if(Model != null)
+{
+    <ul class="list-group">
+        <li class="list-group-item list-group-item-warning">
+            Personas: @Model.Personas
+        </li>
+        <li class="list-group-item list-group-item-warning">
+            Máximo Salario: @Model.MaximoSalario
+        </li>
+        <li class="list-group-item list-group-item-warning">
+            Media Salarial: @Model.MediaSalarial
+        </li>
+    </ul>
+
+    @if(Model.Empleados != null)
+    {
+        <table class="table table-active">
+            <thead>
+                <tr>
+                    <th>Apellido</th>
+                    <th>Oficio</th>
+                    <th>Salario</th>
+                    <th>Departamento</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (Empleado empleado in Model.Empleados)
+                {
+                    <tr>
+                        <td>@empleado.Apellido</td>
+                        <td>@empleado.Oficio</td>
+                        <td>@empleado.Salario</td>
+                        <td>@empleado.IdDepartamento</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <h2 style="color: blue">No existen empleados</h2>
+    }
+}
